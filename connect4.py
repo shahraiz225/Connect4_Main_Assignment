@@ -9,6 +9,7 @@ def createboard():
 board = createboard()
 print(board)
 
+
 def is_valid_column(board,column):
 
     if board[0][column] == 0:
@@ -17,6 +18,7 @@ def is_valid_column(board,column):
     else:
         return False
                     
+
 def check_lowest_row(game_board, column_targeted):
     
     ""
@@ -26,6 +28,140 @@ def check_lowest_row(game_board, column_targeted):
             return row_index
 
     return -1
+
+
+def printing_board_game(game_board):
+    """
+    """
+
+    print(" " + " ".join(str(i + 1) for i in range(COLUMN_COUNT)))
+
+    board_flipped = numpy.flipud(game_board)
+
+    for boards_spaces in board_flipped:
+        building_display = "|"
+
+        for disc_value in board_spaces:
+
+
+            if disc_value == PLAYER1S_TOKEN:
+                building_display += "X"    
+            
+            elif disc_value == PLAYER2S_TOKEN:
+                building_display += "O"
+            
+            else:
+                
+                building_display += " "
+
+
+            building_display += "|"
+
+        print(building_display)
+
+    print("-" * (COLUMN_COUNT * 2 + 1))
+
+
+def drop_disc_inside(game_grid,row_index, index_of_column, id_of_piece):
+    """
+    """
+
+    game_grid[row_index, index_of_column] = piece
+
+
+def draw_check(game_grid):
+    """
+    """
+
+    return not any(is_valid_column(board,c) for c n range(COLUMN_COUNT)
+
+
+def start_playing_game():
+                   """ """
+    game_board = create_board()
+
+
+    has_game_ended = False
+    player_order_index = 0
+
+    while not has_game_ended:
+
+        if player_order_index == 0:
+            id_of_piece = PLAYER1_TOKEN
+            players_label = "Player 1 (X)"
+
+        else:
+            id_of_piece = PLAYER2_TOKEN
+            players_label = "Player 2 ()"
+
+        printing_board_game(game_board)
+
+        allowed_move = False
+        while not allowed_move:
+            try:
+
+                column_input = input(f"{players-label}, choose column (1-{column}): ")
+                column = int(column_input) - 1
+
+                if not (0 <= column < COLUMN_COUNT):
+                    print(f"Range not valid, Choose number between 1 and {COLUMN_COUNT}.")
+
+                elif not (0 <= column < COLUMN_COUNT):
+                    print("Move not possible: Column is full, try again.")
+
+                else:
+                    allowed_move = True
+
+
+
+                   except ValueError:
+                       
+                       print("Input not Valid; Enter whole number.")
+                       
+                       
+        final_row_position = check_lowest_row(game_board, column_targeted)
+        place_piece(game_board, final_row_position, column_targeted, id_of_piece)
+
+
+
+    if draw_check(game_board):
+        printing_board_game(game_board)
+        print("No more moves left, its a draw!")
+        has_game_ended = True
+
+
+    player_order_index = (player_order_index + 1) % 2
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            
+                
+                
+                 
+
+              
+
+
+
+
+
+
+
+
 
 
 board_creation_testing = create_board()
@@ -83,3 +219,8 @@ assert check_lowest_row(simulated_board, TESTING_COLUMN) == -1, \
 print("Logic tests for gravity completed successfully")
 
 
+
+if __name__ == "__main__":
+    
+    print("\n--- Verified the logic.Connect 4 game ---")
+    play_game()
