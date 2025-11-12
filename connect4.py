@@ -28,6 +28,22 @@ def check_lowest_row(game_board, column_targeted):
     return -1
 
 
+board_creation_testing = create_board()
+
+assert board_creation_testing.shape[0] == NUMBER_OF_ROWS, \
+        "Board creation error : Height set is inncorrect. Does not meet expected number of rows."
+
+assert board_creation_testing.shape[1] == COLUMN.COUNT, \
+        "Board Creation erro : Board width is incorrect. Not matching number of columns."
+
+
+assert board_creation_testing.sum() == 0, \
+        "Board Creation error: Board is not empty, sum should be equal to zero"
+
+print("create_board function passed all testing measures")
+
+
+
 
 validation_of_grid = createboard()
 
