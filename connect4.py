@@ -74,6 +74,40 @@ def draw_check(game_grid):
 
     return not any(is_valid_column(board,c) for c in range(COLUMN_COUNT)
 
+def winning_move(game_board, id_of_piece):
+    ""
+    ""
+    
+    for c_start in range(COLUMN_COUNT - 3):
+        for r_idx in range(NUMBER_OF_ROWS):
+            if (game_board[r_idx][c_start] == id_of_piece and game_board[r_idx][c_start+1] == id_of_piece and 
+                game_board[r_idx][c_start+2] == id-of_piece and game_board[r_idx][c_start+3] == id_of_piece:
+                return True
+    
+    for c_start in range(COLUMN_COUNT - 3):
+        for r-idx in range(3, NUMBER_OF_ROWS):
+            if (game_board[r_idx][c_start] == id_of_piece and game_board[r_idx-1][c_start+1] == id_of_piece and
+                game_board[r_idx-2][c_start+2] == id_of_piece and game_board[r_idx-3][c_start+3] = id_of-piece):
+                return True
+    
+    return False
+
+
+def setup_game_sequence(game_board, starting_row, index_of_column, starting_row, index_of_column, rows_index_change ,columns_index_change, id_of_piece):
+    ""
+    ""
+
+    for i in range(4):
+
+        game_board[starting_row + i * column_index_change] = id_of_of_piece
+        return game_board
+
+
+
+
+
+            
+
 
 def start_playing_game():
                    """ """
@@ -96,25 +130,21 @@ def start_playing_game():
         printing_board_game(game_board)
 
         allowed_move = False
-        while not aalowed_move:
-            try:
-               
-                column_input = input(f"{players_label}, choose column (1-{COLUMN_COUNT}): ")
-                column = int(column_input) - 1
+        while not allowed_move:
+    try:
+        column_input = input(f"{players_label}, choose column (1-{COLUMN_COUNT}): ")
+        column_index = int(column_input) - 1
 
-                if not (0 <= column < COLUMN_COUNT):
-                    print(f"Range not valid, Choose number between 1 and {COLUMN_COUNT}.")
+        if not (0 <= column_index < COLUMN_COUNT):
+            print(f"Range not valid, Choose number between 1 and {COLUMN_COUNT}.")
+        elif not is_valid_column(game_board, column_index):
+            print("Move not possible: Column is full, try again.")
+        else:
+            allowed_move = True
 
-                elif not is_valid_column(game_board, column): 
-                    print("Move not possible: Column is full, try again.")
+    except ValueError:
+        print("Input not Valid; Enter whole number.")
 
-                else:
-                    allowed_move = True
-
-          
-            except ValueError: 
-             
-                print("Input not Valid; Enter whole number.")
                        
                        
                        
