@@ -21,8 +21,7 @@ def is_valid_column(board,column):
 
 def check_lowest_row(game_board, column_targeted):
     
-    ""
-    for row_index in range(NUMBER_OF_ROWS - 1, -1, -1):
+    for row_index in range(ROW - 1, -1, -1):
         
         if game_board[row_index][column_targeted] == 0:
             return row_index
@@ -66,14 +65,14 @@ def drop_disc_inside(game_grid,row_index, index_of_column, id_of_piece):
     """
     """
 
-    game_grid[row_index, index_of_column] = piece
+    game_grid[row_index][index_of_column] = id_of_piece
 
 
 def draw_check(game_grid):
     """
     """
 
-    return not any(is_valid_column(board,c) for c n range(COLUMN_COUNT)
+    return not any(is_valid_column(board,c) for c in range(COLUMN_COUNT)
 
 
 def start_playing_game():
@@ -92,31 +91,32 @@ def start_playing_game():
 
         else:
             id_of_piece = PLAYER2_TOKEN
-            players_label = "Player 2 ()"
+            players_label = "Player 2 (0)"
 
         printing_board_game(game_board)
 
         allowed_move = False
-        while not allowed_move:
+        while not aalowed_move:
             try:
-
-                column_input = input(f"{players-label}, choose column (1-{column}): ")
+               
+                column_input = input(f"{players_label}, choose column (1-{COLUMN_COUNT}): ")
                 column = int(column_input) - 1
 
                 if not (0 <= column < COLUMN_COUNT):
                     print(f"Range not valid, Choose number between 1 and {COLUMN_COUNT}.")
 
-                elif not (0 <= column < COLUMN_COUNT):
+                elif not is_valid_column(game_board, column): 
                     print("Move not possible: Column is full, try again.")
 
                 else:
                     allowed_move = True
 
-
-
-                   except ValueError:
+          
+            except ValueError: 
+             
+                print("Input not Valid; Enter whole number.")
                        
-                       print("Input not Valid; Enter whole number.")
+                       
                        
                        
         final_row_position = check_lowest_row(game_board, column_targeted)
