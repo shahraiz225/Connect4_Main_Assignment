@@ -65,5 +65,20 @@ Sudo apt install vim
 
 Python connect4.py
 
+## Game Structure Breakdown: Core Design and Logic Functions Explanation
+
+To help create connect 4 game I used 2 d numpy arrays with fixed dimensions of ROW = 6 and COL = 7. An integer gets stored for each entry in the array.
+0 represents and empty cell
+1 will be used by the player 1s disc
+2 wil be used by the player 2s disc
+
+The reason for implementing numpy in my connect 4 project instead of utilising list-of-list for python allows for more efficient row/column operations for example actions such as flipping the board as well as helping logic remain readable and compact.
+
+### create_board()
+
+This block of code initialises state of connect 4 game. The create_board() function creates an empty 6 by 7 grid which is filled by zeroes using numpy.zeroes .  
+
+
+
 
 
