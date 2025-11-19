@@ -102,7 +102,39 @@ True If column is not full it means that there is space to place a disck in it.
 False if the column is already filled at the top.
 
 Significance:
-It will act as a safety hate before a move is made to place a disc in the game. It exists as a way to block illegal moves, prvents crashes caused by accessing array row that doesnt actually exist for example dropping into an occupied column. This function will be used in the main game loop in an if statement.
+It will act as a safety hate before a move is made to place a disc in the game. It exists as a way to block illegal moves, prvents crashes caused by accessing array row that doesnt actually exist for example dropping into an occupied column. This function will be used in the main game loop in an **if** statement.
+
+
+if is_valid_column(board, column_index):
+**Compute the lowest row and place a token**
+else:
+**ask player fo another column**
+The code above helps make code easier to test and reason. Separating "checking validity" and "placing disc" into two different problems.
+
+### check_lowest_row(game_board, column_targeted)
+
+**Purpose**
+
+The function is used to model gravity behaviour in connect 4 game. When the player selects a column, the disc needs to be placed in the lowest empty row in the column.
+
+How it functions:
+
+It repeatedly executes a set of statements from the bottom row(ROW - 1) to the top row(0). One of the action it does is checking each row, whether the cellin that row as well as the chosen column is 0(empty). The "column full" is true if no empty cell is found and it returns-1.
+
+**Significance** 
+
+The function comes immediately after is_valid_colum. is_valid_column helps solves question "Can i play here?" , check_lowest_row on the other hand helps answer "Where the disc lands?". The reason for splittimg thesetwo is because of clarity and improvement with correctness tests. 
+
+
+
+
+
+
+
+
+
+
+
 
 
 
