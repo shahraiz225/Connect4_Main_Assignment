@@ -76,7 +76,39 @@ The reason for implementing numpy in my connect 4 project instead of utilising l
 
 ### create_board()
 
-This block of code initialises state of connect 4 game. The create_board() function creates an empty 6 by 7 grid which is filled by zeroes using numpy.zeroes .  
+This block of code initialises state of connect 4 game. The create_board() function creates an empty 6 by 7 grid which is filled by zeroes using numpy.zeroes . The board object which is an object created from function, I have chosen variable 'board' which holds the object. This board object is then used by other functions for reading and updating the game state.
+
+**Rationale behind the aproach**
+
+. The reason for choosing numpy.zeros was to give a predictible starting state. The shape (ROW,COL) shows that the dimensions are fixed by constants, whenever the board size changes the values of ROW and COL must change. Having a specific function assigned for creation makes the logic testable and modulance for instance a newly created board could be asserted that it only holds zeroes.
+
+### is_valid_column(board,column)
+
+**Purpose**
+
+The is_valid_column function checks if a chosen column is avaible for making a move. If a column in Connect 4 is full it means that the top cell is occupied.
+
+Input/Output:
+
+Input:
+
+board: reference to Numpy board.
+
+column: player choses an integer index(0-6).
+
+Output:
+
+True If column is not full it means that there is space to place a disck in it.
+False if the column is already filled at the top.
+
+Significance:
+It will act as a safety hate before a move is made to place a disc in the game. It exists as a way to block illegal moves, prvents crashes caused by accessing array row that doesnt actually exist for example dropping into an occupied column. This function will be used in the main game loop in an if statement.
+
+
+
+
+
+
 
 
 
