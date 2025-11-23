@@ -4,13 +4,15 @@
 
 ## Overview
 
-This project will be about Connect 4 game that will be built using python language. The project will be a complete, fully fledged runnable game which will be made for Master’s assignment, module ITNPACI. The objectives are to provide adequate testing and for the final result to show a clean and efficient game that utilises python data structures as well as Numpy libraries for more efficiency using its wide variety of libraries.
+This project will implement a Connect 4 game that will be built using python language. The projects goal is to build complete, fully fledged functional game ***. The objectives are to provide adequate testing and for the final result to show a clean and efficient game that utilises python data structures as well as Numpy libraries for more efficiency using its wide variety of libraries.
 
-Two players use coloured discs in a grid with the end goal being of connecting 4 discs either horizontally, vertically or diagonally.
+Two players use  discs in a grid with the end goal being of connecting 4 discs either horizontally, vertically or diagonally.
+
+
 
 ### Requirements
 
-Implementation Requirements: Implementation of your Connect Four game in Python must meet the following basic requirements:
+Implementation Requirements: Implementation of  Connect Four game in Python must meet the following basic requirements:
 
 •	Develop a fully-fledged working text based python game that utilizes user interface and turn management.
 
@@ -18,7 +20,7 @@ Implementation Requirements: Implementation of your Connect Four game in Python 
 
 •	Including a READ.me file which describes the code without going in too much depth but also explain the code base and how to execute it.
 
-•	Game rules need to be validated using assert statements as well as try except statements for input  safety
+•	Game rules need to be validated using assert statements as well as try, except statements for input  safety
 
 •	functionality has to be implemented that wull allow game data to be stored as well as exported
 
@@ -40,6 +42,7 @@ Before the game can start, the environment use has to meet certain criterias:
 NumPy Library	Game logic, flipping the board as well as board creation
 
 VIM	Used to write the program, edit, test as well as further exploration. It is not required
+VS Code IDE that can be used for late stage development and debugging
 
 
 ## Installation steps
@@ -67,7 +70,7 @@ Python connect4.py
 
 ## Game Structure Breakdown: Core Design and Logic Functions Explanation
 
-To help create connect 4 game I used 2 d numpy arrays with fixed dimensions of ROW = 6 and COL = 7. An integer gets stored for each entry in the array.
+Connect 4 game uses a 2 dimensional numpy arrays with fixed dimensions of ROW = 6 and COL = 7. An integer gets stored for each entry in the array.
 0 represents and empty cell
 1 will be used by the player 1s disc
 2 wil be used by the player 2s disc
@@ -76,7 +79,7 @@ The reason for implementing numpy in my connect 4 project instead of utilising l
 
 ### create_board()
 
-This block of code initialises state of connect 4 game. The create_board() function creates an empty 6 by 7 grid which is filled by zeroes using numpy.zeroes . The board object which is an object created from function, I have chosen variable 'board' which holds the object. This board object is then used by other functions for reading and updating the game state.
+This block of code initialises state of connect 4 game. The create_board() function creates an empty 6 by 7 grid which is filled by zeroes using numpy.zeroes . The board object which is an object created from function, the variable 'board' has been chosen which holds the object. This board object is then used by other functions for reading and updating the game state.
 
 **Rationale behind the aproach**
 
@@ -92,7 +95,7 @@ Input/Output:
 
 Input:
 
-board: reference to Numpy board.
+board: reference to Numpy board which represents state of game
 
 column: player choses an integer index(0-6).
 
@@ -102,8 +105,9 @@ True If column is not full it means that there is space to place a disck in it.
 False if the column is already filled at the top.
 
 Significance:
-It will act as a safety hate before a move is made to place a disc in the game. It exists as a way to block illegal moves, prvents crashes caused by accessing array row that doesnt actually exist for example dropping into an occupied column. This function will be used in the main game loop in an **if** statement.
+It will act as a safety feature before a move is made to place a disc in the game. It exists as a way to block illegal moves, prvents crashes caused by accessing array row that doesnt actually exist for example dropping into an occupied column. This function will be used in the main game loop in an **if** statement.
 
+Example
 
 if is_valid_column(board, column_index):
 **Compute the lowest row and place a token**
@@ -117,13 +121,65 @@ The code above helps make code easier to test and reason. Separating "checking v
 
 The function is used to model gravity behaviour in connect 4 game. When the player selects a column, the disc needs to be placed in the lowest empty row in the column.
 
-How it functions:
+Functionality:
 
 It repeatedly executes a set of statements from the bottom row(ROW - 1) to the top row(0). One of the action it does is checking each row, whether the cellin that row as well as the chosen column is 0(empty). The "column full" is true if no empty cell is found and it returns-1.
 
 **Significance** 
 
 The function comes immediately after is_valid_colum. is_valid_column helps solves question "Can i play here?" , check_lowest_row on the other hand helps answer "Where the disc lands?". The reason for splittimg thesetwo is because of clarity and improvement with correctness tests. 
+
+### drop_disc_inside(game_board, row, column, piece_id)
+
+**Purpose**
+
+This function is primarily used for mutating the board and the disc gets placed in the appropriate position. When a player makes a move in the game and selects a column the program checks if the column is valid. Once the validity is confirmed the the disc gets placed in the lowest possible row, finaly the function is applied to numpy.
+
+**Functionality:**
+
+There are four paramter inside the drop_disc_inside function, game_board, row, column and piece_id.
+game_board is a NumPy 2 D array which is representing the grid,row is the index where the disc will is going to land, column is the column index that is the target and finally the piece_id is an integer token where player 1 uses 1 and player 2 chooses 2.
+
+**Execution**
+
+A single line 'game_board[row][column] = piece id
+
+For this block of code there is an underlying assumption that row and column are validated by earlier functions is_valid_column and check_lowest_row.
+
+**Style, Efficiency, Reliability**
+
+The functions name clearly describes its action with explicit parameters, the time required to run this function is O(1). The probabilitly of inconsistency by accidents is reduced by keeping direcy=t board writes in a single location.
+
+Design choice and Alternatives
+
+A direct and simple wway would be to write this task inside the main game loop. Nonethless breaking down this write into its separate function helps improve clarity and functionality. Another benefit is it keeps main loop cleaner and easier to read, aiding unit testing of changes to the game state. It would also help with future extension for example an undo functionality.
+
+### printing_board_game(game_board)
+
+The following function makes up the main game interface for the text based game environment. The purpose of this function is to translate the numeric representation of the game board into a visual representation that allows usesers to make desicions.
+
+Functionality
+
+Prints heador row to guide user input with columns labeled 1-7
+
+prints horizontal separators for visual structure. It performs iterations over each row of Numpy array, the 0 will get printed as bkank space with x beingused by player 1 and O being used by player 2.
+
+Style,Efficiency andReliability
+
+The game has been created with putting importance on readability, the symbols used to represent players(either X or O) are standard as well.The function performs loops over 42 cells.There is priority given to simpler solutuons first insteadof relying on micro_optimizations. The printing logic is read_only, it is safe to invoke repeatedly since the state doesnt change.
+
+Design Choice and Alternatives
+
+Alternative options:
+
+Numpy array can be printed directly, coding could be faster but unreadale, complex art and animations could b eused but would result in less clarity.The design of choice focuses on clarity and robustness. The design also supports textual representation nature of the assignment.
+
+
+
+
+
+
+
 
 
 
