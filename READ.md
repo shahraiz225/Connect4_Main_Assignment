@@ -77,7 +77,9 @@ Connect 4 game uses a 2 dimensional numpy arrays with fixed dimensions of ROW = 
 
 The reason for implementing numpy in my connect 4 project instead of utilising list-of-list for python allows for more efficient row/column operations for example actions such as flipping the board as well as helping logic remain readable and compact.
 
-### create_board()
+## Functions
+
+## create_board()
 
 This block of code initialises state of connect 4 game. The create_board() function creates an empty 6 by 7 grid which is filled by zeroes using numpy.zeroes . The board object which is an object created from function, the variable 'board' has been chosen which holds the object. This board object is then used by other functions for reading and updating the game state.
 
@@ -129,7 +131,7 @@ It repeatedly executes a set of statements from the bottom row(ROW - 1) to the t
 
 The function comes immediately after is_valid_colum. is_valid_column helps solves question "Can i play here?" , check_lowest_row on the other hand helps answer "Where the disc lands?". The reason for splittimg thesetwo is because of clarity and improvement with correctness tests. 
 
-### drop_disc_inside(game_board, row, column, piece_id)
+## drop_disc_inside(game_board, row, column, piece_id)
 
 **Purpose**
 
@@ -154,7 +156,7 @@ Design choice and Alternatives
 
 A direct and simple wway would be to write this task inside the main game loop. Nonethless breaking down this write into its separate function helps improve clarity and functionality. Another benefit is it keeps main loop cleaner and easier to read, aiding unit testing of changes to the game state. It would also help with future extension for example an undo functionality.
 
-### printing_board_game(game_board)
+## printing_board_game(game_board)
 
 The following function makes up the main game interface for the text based game environment. The purpose of this function is to translate the numeric representation of the game board into a visual representation that allows usesers to make desicions.
 
@@ -174,7 +176,7 @@ Alternative options:
 
 Numpy array can be printed directly, coding could be faster but unreadale, complex art and animations could b eused but would result in less clarity.The design of choice focuses on clarity and robustness. The design also supports textual representation nature of the assignment.
 
-### winning_move(game_board, piece_id)
+## winning_move(game_board, piece_id)
 
 This function helps classify whether players who has been assigned the piece denoted by piece_id has acheieved 4 in a room which is the winning criteria for the connect 4 game. Whenever a move is made this function.
 
@@ -210,9 +212,40 @@ Style, Efficiency and Reliability
 
  An altertive that could have been chosen was checking to see if there were any zeroes using numpy function which would improve efficiency. By using is_valid_column there remains no confusion regarding implementatio of empty cells and makes it easier to follow game rules.
 
- ## Save and load imeplementation
+ ## Save(export) and load(import) imeplementation
 
- ## load_game()
+ Purpose and functionality
+
+Export functionality is implemented by save_game, save_game function firstly saves the connect 4 game to a txt file and then sends it to your local computer specified location.The load function constructs the saved game already existing in your computer and data gets printed into a numpy array for players to start off where they saved their game.
+
+Save and load functions are implemented into the connect 4 text file as per requirements, both these features exist as separate functions but are implemented into the main game loop By pressing 'S'in the terminal the board gets reprinted and the players get play at the same time without suffering any disruptions.
+
+Design Rationale
+
+The rational behind choosing is that one of the problems that can occur is when file manipulations gets mixed up with input handling so as a response to that this partiular function was chosen, another benefit is that save and load functions can be extended easier.
+
+Alternatives
+
+Instead of placing save and load inside of a function, classes could have been implemented.
+
+## Quit_game
+
+Quit game does not need to exist as a separate function and is utilised and coded under start_playing_game function because it just needs a simple 'Q' command that is written.
+
+Purpose
+
+The reason for this function is that once players end playing the connect 4 game they might want to quit but not possess the expertise to do so so being able to type 'Q' makes the process linear and simpler for the average person.
+
+Design Rational
+
+When deciding the best approach one of the ways was to simplify and not create an extra function to make the code more optimised since for this function only the keyword return is needed to make the code more predictable and easier to understand.
+
+Alternatives
+
+A dedicated function could have been used for Quit functionality which would make code less optimised while adding more structure. 
+
+ 
+  ## load_game()
 
  Purpose 
 
@@ -228,9 +261,127 @@ Style, Efficiency and Reliability
 
  One of the reason this current method was chosen was its simplicity and adherence to robustness while also satisfying the requirements of the assignment while also being user friendly.
 
- ## Quit command
+ ### start_playing_game
+ 
+ **purpose**
+
+This one of the most import functions for the connect 4 game serving as the 'backbone' or the brain for the game. This function helps co_ordinate various parts such as functionality of save(export)/load(import), input handling, win checking and
+updating the state of the game.
+
+ **Functionality**
+
+ 1. <ins>Start</ins>
+
+Before players are about tto start a new game this function allows users to ask if they want to play a previously saved game. Players will then have 2 options, either they can load a previously saved game or they can start a fresh game. The board gets printed following the decision that the user makes.
+
+2. <ins>Player order</ins>
+
+Turn is used to help switch between player 1 and player 2 making sure that both players are able to make their move.
+
+3. <ins>Input handling</ins>
+
+start_playing_game function has loops that iterate and for every iteration prompts are given, one prompt says that you can choose between one and seven forcolumn, there is one prompt for save and quit as well. 
+
+Except handling using try/except helps prevent invalid numerical values being used by players. If a number chosen is valid it is checked whether it falls into the range and if so then disc falls in that particular column.
+
+4. <ins>Executing Move </ins>
+
+When player makes a choices and inputs a number start_playing function check_lowest_row is used to find correct row, drop_disc_inside and print_board_game are called to firstly update the board and then visualise the updated board.
+
+5. <ins>Win and Draw Detection</ins>
+For win detection winning_move function is called upon and if there is no winner then draw_game function is called and it is used to check if the board is full.
+
+Style, Efficiency and Reliablility
+
+The progress is extremely linear and straightforward for this function, load then  loop play, validation and update occur, finally outcome gets checked. This function doesnt need to do any major work or action, helper functions have already been defined and start_playing_game function just makes sure that everything runs smoothly.
+Part of reliability is making sure that the game doesnt crash if input not accepted by game is entered.
+
+Why this approach
+
+The reason I choose to implement the game in manner of way is that everything can be contained inside a control function, core methodology at the same time can also be 
+
+Design Choice and Alternatives
+
+One of the ways this function could have been changed is if input handling was put inside another function to make it separate. Another alternative is to use object oriented programming and use a class instead of functions helping satisfy modular principles.
+
+### run_tests
+
+Purpose
+
+This function acts as a testing block before the game even starts, the reason for this approach was to promote reliabiluty proactively.
+
+Functionality
+
+Tests and Asserts
+
+A status message will get printed before the game starts, it will check whether cells are empty and whether the shape is correct. The second test is for is_valid_column to confirm and initialise validity of empty column. 
+
+Another test is for check_lowest_row to confirm if the lowest row is the bottom row in empty column. After a disc is placed after a move is made the nect lowest row has to be one above it. There will be an AssertionError if assertion fails making sure game does not run with broken logic.
+
+Style, efficiency and Reliability
+
+To prevent bugs during gameplay critical logic issues are caught in the beginning.. The assert and tests run once at the beginning only for efficiency and the tests are targeted for imoortant functions only.
+
+**Why this approach**
+
+In line tests using assert help will simplicity as well, correctness measures checking varius aspects of the game is done to a professional standard.It also helps provide a balance between clean and a lightweight approach. Using this method of testing also ensures you are not limited by computing power because upu dont need external libraries, improving efficiency.
+
+
+Design Choice and Alternatives
+
+For test function a framework could have been for example pytest, anoyher change that could have been implemented is that putting emphasis on manual testing only 
+
+##1. Optimisation tecniques used 
+
+### Numpy array
+
+**Benefits and Effectiveness**
+
+The game board could have been designed using python lists instead of numpy array but numpy array provide more benefits such as providing faster updates, being compatible with numpy.savetxt and numpy.load.txt allowing for efficient serialisation. Python lists had one drawback which was higher overhead.Numpy arrays are significantly  faster than nested python_lists
+
+**2. Winning_move search space**
+
+**Benefits and Effectiveness**
+
+One way that current code base has been optimised is by instead of just checking every cell in all directions the algorithm will only check where 4 in a row is possible. There is no need for unneccessary comparisons as well as out-of-bound conditions that are not needed. The number of checks needed get reduced quite drasticaally.
+
+**3 B3nefecial Gravity Simulation**
+
+**Effectiveness**
+
+Instead of wasting time and computing power using check-lowest_row the game only inspects one column starting from bottom and then when the function finds an empty cell it stops.This process using Numpy Array helps increase efficiency and optimises the code significantly.  
+
+**4. Draw detection**
+
+**Benefits**
+
+The function for draw detection is a lot more efficient since it doesnt have to scan all 42 cells and only checks the top cells each column thereby making the process significantly faster, the validation logic also gets reused for consistency.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
  
+
+ 
+
+ 
+
 
 
 
