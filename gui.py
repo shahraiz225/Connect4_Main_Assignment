@@ -14,8 +14,7 @@ COLOUR_2 = (255, 215, 0)
 # Dimensions in pixel
 SIZE_OF_BLUE_SQUARE = 95
 # Radius is kept smaller than circle to help provide a visual margin
-SIZE_OF_CIRCLE = int(SIZE_OF_BLUE_SQUARE)/ 2 - 7)
-
+SIZE_OF_CIRCLE = int(SIZE_OF_BLUE_SQUARE/ 2 - 7)
 
 # Grid dimensions get defined in the board game, dynamic window gets calculated
 WIDTH = connect4.COLUMN_COUNT * SIZE_OF_BLUE_SQUARE
@@ -25,12 +24,23 @@ HEIGHT = (connect4.NUMBER_OF_ROWS + 1) * SIZE_OF_BLUE_SQUARE
 SIZE = (WIDTH, HEIGHT)
 
 def update_game_screen(board, screen):
-
     """ Game state gets to start onto the pygame window.
     This algorithm iterates through each and every column of the game. 
     The blue boards squares get drawn as well as the red and yellow discs.
-    The display gets updated and the black holes for discs get drawn."""
+    The display gets updated and the black holes for discs get drawn.
+    """
+
+
+    # The grid gets set up along with the empty slots
+    for c in range(connect4.COLUMN_COUNT):
+        for r in range(connect4.NUMBER_OF_ROWS):
+            # Accounting for the top menu bar the Y position is offset
+            pygame.draw.rect(screen, COLOUR_OF_BOARD, (c*SIZE_OF_BLUE_SQUARE, r*SIZE_OF_BLUE_SQUARE+SIZE_OF_BLUE_SQUARE, SIZE_OF_BLUE_SQUARE, SIZE_OF_BLUE_SQUARE))
+            # The black circle gets drawn in the squares
+            pygame.draw.circle(screen, DARK_COLOUR, (int(c*SIZE_OF_BLUE_SQUARE+SIZE_OF_BLUE_SQUARE/2), int(r*SIZE_OF_BLUE_SQUARE+SIZE_OF_BLUE_SQUARE+SIZE_OF_BLUE_SQUARE/2)), SIZE_OF_CIRCLE)
     
+    # 2 Discs are made for the 2 players
+    # A logic board is used to iterate to find where the pieces get dropped  
     for c in range(connect4.COLUMN_COUNT):
         for r in range(connect4.NUMBER_OF_ROWS):
             if board[r][c] == connect4.PLAYER1S_TOKEN:
@@ -75,7 +85,8 @@ def start_launching_game():
                 # Rectangular bar at the top gets removed which helps delete previous frames piece  
                 pygame.draw.rect(screen, DARK_COLOUR, (0,0, WIDTH, SIZE_OF_BLUE_SQUARE))
                 posx = event.pos[0]
-                                # Corresponding location of the cursor against the current turn makes a disc 
+                
+                # Corresponding location of the cursor against the current turn makes a disc 
                 if turn == 0:
                     pygame.draw.circle(screen, COLOUR_1, (posx, int(SIZE_OF_BLUE_SQUARE/2)), SIZE_OF_CIRCLE)
                 else:
@@ -103,7 +114,7 @@ def start_launching_game():
                         
                         # Checks for visualising and confirming if player 1 wins
                         if connect4.winning_move(board, connect4.PLAYER1S_TOKEN):
-                            label = my_font.render("PLAYER 1 WINS!", 1, COLOUR_1)
+                            label = my_font.render("Player 1 wins", 1, COLOUR_1)
                             screen.blit(label, (40,10))
                             game_over = True
                             
@@ -113,7 +124,7 @@ def start_launching_game():
                         
                         # Win check for testing purposes
                         if connect4.winning_move(board, connect4.PLAYER2S_TOKEN):
-                            label = my_font.render("PLAYER 2 WINS!", 1, COLOUR_2)
+                            label = my_font.render("Player 2 wins", 1, COLOUR_2)
                             screen.blit(label, (40,10))
                             game_over = True
                             
@@ -126,7 +137,7 @@ def start_launching_game():
                     
                     # When game is over after 3 second the game will quit by itself 
                     if game_over:
-                        pygame.time.wait(3000)               
-        
-if__name__ == "__main__":
+                        pygame.time.wait(3000)
+
+if __name__ == "__main__":
     start_launching_game()
