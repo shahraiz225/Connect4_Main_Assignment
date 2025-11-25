@@ -174,6 +174,68 @@ Alternative options:
 
 Numpy array can be printed directly, coding could be faster but unreadale, complex art and animations could b eused but would result in less clarity.The design of choice focuses on clarity and robustness. The design also supports textual representation nature of the assignment.
 
+### winning_move(game_board, piece_id)
+
+This function helps classify whether players who has been assigned the piece denoted by piece_id has acheieved 4 in a room which is the winning criteria for the connect 4 game. Whenever a move is made this function.
+
+**Functionality**
+
+Function searches the board systematically in multiple ways, firstly;
+
+Vertical Checks, horizontal checks, positive diagonal checks and negative diagonal checks.
+
+Style,Efficiency and Reliability
+
+Code for this section is divided into four very easy to read sections, it is accompaniedby comments explaining in detail. The rational behind choosng specific loops was to avoid unneccessary checks and out of bounds access. All different combinations for connect 4 are accounted for documented as well as providing checking patterns and clearn indexing.
+
+Design choice and Alternatives
+
+A different approach that could have been taken was numpy based_vectorization. The board could also have been transformed into strings, one of the readon the current loop based approach was chosen was due to its reasoning and ability to explain to a approriate degree. Another reason is that unit testing is a lot simpler and easier to apprach than in alternative methods.
+
+## draw_check(game_board)
+
+Purpose
+
+This function will check if the game has resulted in a draw. A draw will occur when the board is full and no moves can be made without a winner being declared.
+
+Functionality
+
+Iterations are being run over various generators. Each column is checked and if a particular column has space at the columns top the function will return false on the contrary if there are no valid columns then the method returns true since no moves are available.
+
+Style, Efficiency and Reliability
+
+ One of the benefits is that existing logic can beused rather than resorting to copying anothe logic which might be redundant. There does not need to be any requirement to check entire row and the function just checks the top row. This makes the task of verification rather lightweight. Using is_valid_column makes sure the draw detecion uses same concept.
+
+ Design Choice and Alternatives
+
+ An altertive that could have been chosen was checking to see if there were any zeroes using numpy function which would improve efficiency. By using is_valid_column there remains no confusion regarding implementatio of empty cells and makes it easier to follow game rules.
+
+ ## Save and load imeplementation
+
+ ## load_game()
+
+ Purpose 
+
+ Previously saved game gets loaded and the board constructs it so that the players can start playing from where they left off.The funtion tried to read te connect 4 save file which has been stored in txt format using numpy.loadtxt. Numpy array represents the saved board, if an error occurs then the following message gets printed save file not found.
+
+ Style, Efficiency and Reliability
+
+ Clear messages will be printed describing what went wrong and what to do next, the player will have adequate information even if they dont have ectensive knowledge of computers. The game just has a 6x7 grid which is extremely easy to make. For errors and making sure they dont break the game try/except gets used.
+
+ Design Choice and Alternatives
+
+ There could have been a requirement for a file to exist and the gaame not work without one, the save format could have been a lot more complex with metadata.
+
+ One of the reason this current method was chosen was its simplicity and adherence to robustness while also satisfying the requirements of the assignment while also being user friendly.
+
+ ## Quit command
+
+ 
+
+
+
+
+
 
 
 
