@@ -716,6 +716,20 @@ python gui.py
 
 
 
+## Bibliography
+
+**Python documentation**
+https://docs.python.org/3/
+
+**NumPy Documentation**
+https://numpy.org/
+
+**Pygame Documentation**
+https://www.pygame.org/docs/
+
+**Git documentation**
+https://git-scm.com/docs
+
 
 
 
@@ -745,6 +759,7 @@ python gui.py
  
 
  
+
 
 
 
