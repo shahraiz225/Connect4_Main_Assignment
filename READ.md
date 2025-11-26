@@ -77,6 +77,9 @@ The reason for implementing numpy in the connect 4 project instead of utilising 
 
 ## Functions
 
+
+![Tests Screenshot](Test.png)
+
 ### create_board()
 
 This block of code initialises the state of connect 4 game. The create_board() function creates an empty 6 by 7 grid which is filled by zeroes using numpy.zeroes. The board object, which is an object created from function, the variable 'board' has been chosen which holds the object. This board object is then used by other functions for reading and updating the game state.
@@ -378,6 +381,17 @@ python gui.py
 
 
 
+
+### Test
+
+
+
+
+
+
+
+
+
 ![Tests Screenshot](Test.png)
 
 
@@ -390,6 +404,314 @@ python gui.py
 
 
 
+### Empty board
+
+
+
+
+
+
+
+
+
+
+
+
+![Tests Screenshot](text_empty_board.png)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+### Gameplay
+
+
+
+
+
+
+
+
+
+
+![Tests Screenshot](text_gameplay.png)
+
+
+
+
+
+
+
+
+
+
+
+### Input Error numerical
+
+
+
+
+
+
+
+
+
+![Tests Screenshot](invalid_input.png)
+
+
+
+
+
+
+
+
+
+
+
+### Input error Outside range
+
+
+
+
+
+
+
+
+
+
+![Tests Screenshot](invalid_input2.png)
+
+
+
+
+
+
+
+
+
+### Full Column error
+
+
+
+
+
+
+
+
+![Tests Screenshot](full_column_error.png)
+
+
+
+
+
+
+
+
+### Save game
+
+
+
+
+
+
+
+![Tests Screenshot](save.png)
+
+
+
+
+
+
+
+
+### Load game
+
+
+
+
+
+
+
+![Tests Screenshot](load_game.png)
+
+
+
+
+
+
+
+
+### Quit game
+
+
+
+
+
+
+
+
+![Tests Screenshot](quit_game.png)
+
+
+
+
+
+
+
+### Win condition
+
+
+
+#### Vertical win
+
+
+
+
+
+
+![Tests Screenshot](win_vertical.png)
+
+
+
+
+
+
+
+#### Horizontal win 
+
+
+
+
+
+
+
+![Tests Screenshot](win_horizontal.png)
+
+
+
+
+
+
+
+#### Postive Diagonal Win
+
+
+
+
+
+
+
+![Tests Screenshot](win_diagonal_positive.png)
+
+
+
+
+
+
+
+#### Negative diagonal win
+
+
+
+
+
+
+
+![Tests Screenshot](win_diagonal_negative.png)
+
+
+
+
+
+
+
+### GUI Game Output
+
+
+
+#### Empty board
+
+
+
+
+
+
+
+![Tests Screenshot](gui_empty_board.png)
+
+
+
+
+
+
+
+
+#### Hover preview
+
+
+
+
+
+
+
+![Tests Screenshot](gui_hover_disc.png)
+
+
+
+
+
+
+
+
+
+#### GUI Mid Game
+
+
+
+
+
+
+
+![Tests Screenshot](gui_gameplay.png)
+
+
+
+
+
+
+
+
+#### Gui Win Screen
+
+
+
+
+
+
+
+![Tests Screenshot](gui_win.png)
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -414,6 +736,7 @@ python gui.py
  
 
  
+
 
 
 
