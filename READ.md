@@ -131,7 +131,7 @@ It repeatedly executes a set of statements from the bottom row (ROW - 1) to the 
 
 The function comes immediately after is_valid_colum. is_valid_column helps solves question "Can I play here?" , check_lowest_row on the other hand helps answer "Where does the disc lands?". The reason for splitting these two is because of clarity and improvement with correctness tests. 
 
-## drop_disc_inside(game_board, row, column, piece_id)
+### drop_disc_inside(game_board, row, column, piece_id)
 
 **Purpose**
 
@@ -194,7 +194,7 @@ Code for this section is divided into four very easy-to-read sections, it is acc
 
 A different approach that could have been taken was numpy based_vectorization. The board could also have been transformed into strings, one of the reason the current loop based approach was chosen was due to its reasoning and ability to explain to an approriate degree. Another reason is that unit testing is a lot simpler and easier to approach than in alternative methods.
 
-## draw_check(game_board)
+### draw_check(game_board)
 
 **Purpose**
 
@@ -745,6 +745,7 @@ python gui.py
  
 
  
+
 
 
 
